@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Safari Packages | SIMBA TOUR & TRAVEL</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+
+        /* =====================================
+           TOUR PACKAGES PAGE
+        ===================================== */
+
+        .packages-page {
+            background: #102C20;
+            color: #F5F0E5;
+            min-height: 100vh;
+        }
+
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .packages-hero {
+            min-height: 570px;
+            position: relative;
+
+            background:
+                linear-gradient(
+                    rgba(5, 20, 13, .42),
+                    rgba(5, 20, 13, .82)
+                ),
+                url("assets/images/safari.jpg") center / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+
+            padding: 120px 10%;
+        }
+
+        .packages-hero-content {
+            max-width: 850px;
+        }
+
+        .packages-eyebrow {
+            color: #D8B56B;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .packages-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 100px);
+            font-weight: 500;
+            line-height: .95;
+            margin-bottom: 30px;
+        }
+
+        .packages-hero h1 span {
+            display: block;
+            color: #D8B56B;
+        }
+
+        .packages-hero p {
+            max-width: 620px;
+            color: rgba(255,255,255,.85);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+
+        /* =====================================
+           INTRODUCTION
+        ===================================== */
+
+        .packages-intro {
+            padding: 90px 10%;
+            text-align: center;
+            background: #102C20;
+        }
+
+        .section-label {
+            color: #D8B56B;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 500;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .section-heading span {
+            color: #D8B56B;
+        }
+
+        .packages-intro p {
+            max-width: 750px;
+            margin: auto;
+            color: rgba(245,240,229,.72);
+            font-size: 13px;
+            line-height: 2.1;
+        }
+
+
+        /* =====================================
+           PACKAGE COLLECTION
+        ===================================== */
+
+        .packages-section {
+            padding: 50px 9% 110px;
+            background: #173D2B;
+        }
+
+        .packages-heading {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+
+        /* PACKAGE CARD */
+
+        .package-card {
+            background: #102C20;
+            border: 1px solid rgba(216,181,107,.2);
+            overflow: hidden;
+            transition: .4s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(216,181,107,.7);
+            box-shadow: 0 20px 45px rgba(0,0,0,.2);
+        }
+
+        .package-image {
+            height: 260px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s ease;
+        }
+
+        .package-card:hover .package-image img {
+            transform: scale(1.08);
+        }
+
+        .package-category {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+
+            padding: 9px 15px;
+
+            background: #C6A052;
+            color: #102C20;
+
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+
+        /* PACKAGE INFORMATION */
+
+        .package-content {
+            padding: 30px 28px 35px;
+        }
+
+        .package-duration {
+            color: #D8B56B;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .package-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: #F5F0E5;
+            margin-bottom: 15px;
+        }
+
+        .package-content p {
+            color: rgba(245,240,229,.68);
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 23px;
+        }
+
+        .package-highlights {
+            list-style: none;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .package-highlights li {
+            color: rgba(245,240,229,.8);
+            font-size: 11px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .package-highlights li::before {
+            content: "✦";
+            color: #D8B56B;
+            margin-right: 10px;
+        }
+
+        .package-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 22px;
+
+            border: 1px solid #C6A052;
+            color: #E4C27E;
+
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+
+            transition: .3s ease;
+        }
+
+        .package-button:hover {
+            background: #C6A052;
+            color: #102C20;
+        }
+
+
+        /* =====================================
+           EXPERIENCE BANNER
+        ===================================== */
+
+        .package-experience {
+            min-height: 440px;
+
+            background:
+                linear-gradient(
+                    rgba(8,25,16,.55),
+                    rgba(8,25,16,.82)
+                ),
+                url("assets/images/savannah.jpg") center / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .experience-content {
+            max-width: 850px;
+        }
+
+        .package-experience h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 6vw, 70px);
+            font-weight: 500;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .package-experience h2 span {
+            color: #E4C27E;
+        }
+
+        .package-experience p {
+            max-width: 650px;
+            margin: auto;
+            color: rgba(255,255,255,.85);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+
+        /* =====================================
+           CUSTOM SAFARI SECTION
+        ===================================== */
+
+        .custom-safari {
+            padding: 100px 10%;
+            background: #102C20;
+            text-align: center;
+        }
+
+        .custom-safari-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .custom-safari h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .custom-safari h2 span {
+            color: #D8B56B;
+        }
+
+        .custom-safari p {
+            color: rgba(245,240,229,.72);
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .custom-button {
+            display: inline-block;
+            padding: 16px 30px;
+            background: #C6A052;
+            color: #102C20;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: .3s ease;
+        }
+
+        .custom-button:hover {
+            background: #E4C27E;
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .packages-footer {
+            padding: 35px 7%;
+            background: #081810;
+            border-top: 1px solid rgba(216,181,107,.35);
+            text-align: center;
+        }
+
+        .packages-footer strong {
+            display: block;
+            color: #E4C27E;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            letter-spacing: 4px;
+        }
+
+        .packages-footer span {
+            display: block;
+            color: rgba(255,255,255,.55);
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-top: 12px;
+        }
+
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media(max-width: 1050px) {
+
+            .packages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .packages-hero {
+                min-height: 500px;
+                padding: 100px 7%;
+            }
+
+            .packages-intro {
+                padding: 70px 7%;
+            }
+
+            .packages-section {
+                padding: 40px 7% 80px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .package-image {
+                height: 240px;
+            }
+
+            .package-experience {
+                min-height: 350px;
+            }
+
+            .custom-safari {
+                padding: 75px 7%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="packages-page">
+
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="assets/images/logo.png"
+                 class="brand-logo"
+                 alt="SIMBA Logo">
+
+            <div class="brand-name">
+                <span>SIMBA</span>
+                <small>TOUR & TRAVEL</small>
+            </div>
+
+        </a>
+
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- NAVIGATION MENU -->
+
+    <nav class="navigation-menu" id="navigationMenu">
+
+        <div class="menu-header">
+
+            <span>EXPLORE WITH SIMBA</span>
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close menu">
+                &times;
+            </button>
+
+        </div>
+
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+
+        </ul>
+
+
+        <div class="menu-footer">
+            <span>EXPLORE KENYA. DISCOVER AFRICA.</span>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="packages-hero">
+
+        <div class="packages-hero-content">
+
+            <div class="packages-eyebrow">
+                DISCOVER THE AFRICAN WILDERNESS
+            </div>
+
+            <h1>
+                Safari
+                <span>Experiences.</span>
+            </h1>
+
+            <p>
+                Discover carefully designed safari experiences that
+                bring you closer to Kenya's extraordinary wildlife,
+                breathtaking landscapes and unforgettable natural
+                wonders.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="packages-intro">
+
+        <div class="section-label">
+            JOURNEYS INTO THE WILD
+        </div>
+
+        <h2 class="section-heading">
+            Find Your <span>Safari Experience</span>
+        </h2>
+
+        <p>
+            Whether you dream of witnessing the magnificent wildlife
+            of the Maasai Mara, exploring the landscapes of Amboseli
+            or discovering the wilderness of Tsavo, SIMBA offers
+            safari experiences designed around the beauty of Africa.
+        </p>
+
+    </section>
+
+
+    <!-- TOUR PACKAGES -->
+
+    <section class="packages-section">
+
+        <div class="packages-heading">
+
+            <div class="section-label">
+                EXPLORE OUR EXPERIENCES
+            </div>
+
+            <h2 class="section-heading">
+                Journeys Worth <span>Remembering</span>
+            </h2>
+
+        </div>
+
+
+        <div class="packages-grid">
+
+
+            <!-- PACKAGE 1 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/lion.jpg"
+                         alt="African lion in the wilderness">
+
+                    <span class="package-category">
+                        WILDLIFE SAFARI
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        3 DAYS / 2 NIGHTS
+                    </div>
+
+                    <h3>Maasai Mara Safari</h3>
+
+                    <p>
+                        Experience the remarkable wilderness of the
+                        Maasai Mara, famous for its spectacular wildlife
+                        and beautiful African savannah.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Wildlife viewing experiences</li>
+                        <li>Explore the Maasai Mara ecosystem</li>
+                        <li>Discover Kenya's iconic savannah</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PACKAGE 2 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/elephant.jpg"
+                         alt="African elephants">
+
+                    <span class="package-category">
+                        ELEPHANT EXPERIENCE
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        2 DAYS / 1 NIGHT
+                    </div>
+
+                    <h3>Amboseli Adventure</h3>
+
+                    <p>
+                        Discover the magnificent elephants and
+                        spectacular landscapes of Amboseli, with
+                        views towards Mount Kilimanjaro.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Elephant wildlife encounters</li>
+                        <li>Scenic landscape exploration</li>
+                        <li>Discover Amboseli National Park</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PACKAGE 3 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/leopard.jpg"
+                         alt="African leopard">
+
+                    <span class="package-category">
+                        BIG CAT EXPERIENCE
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        3 DAYS / 2 NIGHTS
+                    </div>
+
+                    <h3>Tsavo Wilderness</h3>
+
+                    <p>
+                        Explore the expansive wilderness of Tsavo
+                        and discover its remarkable landscapes,
+                        wildlife and natural beauty.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Explore Tsavo's wilderness</li>
+                        <li>Wildlife viewing opportunities</li>
+                        <li>Experience the African landscape</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PACKAGE 4 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/giraffe.jpg"
+                         alt="African giraffe">
+
+                    <span class="package-category">
+                        NATURE DISCOVERY
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        2 DAYS / 1 NIGHT
+                    </div>
+
+                    <h3>Lake Nakuru Escape</h3>
+
+                    <p>
+                        Discover the beauty of Lake Nakuru and its
+                        surrounding landscapes, renowned wildlife
+                        and diverse birdlife.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Explore Lake Nakuru National Park</li>
+                        <li>Discover diverse birdlife</li>
+                        <li>Wildlife and nature experiences</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PACKAGE 5 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/zebra.jpg"
+                         alt="Zebras in the African savannah">
+
+                    <span class="package-category">
+                        AFRICAN WILDERNESS
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        3 DAYS / 2 NIGHTS
+                    </div>
+
+                    <h3>Samburu Discovery</h3>
+
+                    <p>
+                        Journey into the beautiful landscapes of
+                        northern Kenya and discover Samburu's
+                        distinctive wildlife and wilderness.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Discover northern Kenya</li>
+                        <li>Explore Samburu landscapes</li>
+                        <li>Unique wildlife experiences</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PACKAGE 6 -->
+
+            <article class="package-card">
+
+                <div class="package-image">
+
+                    <img src="assets/images/buffalo.jpg"
+                         alt="African buffalo in the wild">
+
+                    <span class="package-category">
+                        SIGNATURE SAFARI
+                    </span>
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <div class="package-duration">
+                        5 DAYS / 4 NIGHTS
+                    </div>
+
+                    <h3>Kenya Wildlife Expedition</h3>
+
+                    <p>
+                        Experience a wider journey through Kenya's
+                        remarkable natural landscapes and discover
+                        the diversity of its wildlife.
+                    </p>
+
+                    <ul class="package-highlights">
+                        <li>Multi-destination safari experience</li>
+                        <li>Explore Kenya's wildlife heritage</li>
+                        <li>Discover diverse natural landscapes</li>
+                    </ul>
+
+                    <a href="contact.html" class="package-button">
+                        ENQUIRE ABOUT THIS SAFARI
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE BANNER -->
+
+    <section class="package-experience">
+
+        <div class="experience-content">
+
+            <div class="section-label">
+                THE BEAUTY OF THE AFRICAN WILD
+            </div>
+
+            <h2>
+                Every Journey Has
+                <span>A Story.</span>
+            </h2>
+
+            <p>
+                From the majestic wildlife to the endless horizons
+                of the African wilderness, discover experiences
+                that stay with you long after the journey ends.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOM SAFARI -->
+
+    <section class="custom-safari">
+
+        <div class="custom-safari-content">
+
+            <div class="section-label">
+                YOUR JOURNEY. YOUR EXPERIENCE.
+            </div>
+
+            <h2>
+                Looking For Something
+                <span>Different?</span>
+            </h2>
+
+            <p>
+                Every traveller has a different idea of the perfect
+                safari. Tell us about the wildlife experiences,
+                destinations and journey you have in mind, and
+                enquire about a safari experience designed around
+                your interests.
+            </p>
+
+            <a href="contact.html" class="custom-button">
+                PLAN YOUR SAFARI WITH SIMBA
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="packages-footer">
+
+        <strong>SIMBA</strong>
+
+        <span>TOUR & TRAVEL</span>
+
+        <span>
+            © 2026 SIMBA TOUR & TRAVEL. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            EXPLORE KENYA. DISCOVER AFRICA.
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

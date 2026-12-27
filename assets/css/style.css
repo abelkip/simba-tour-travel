@@ -1,0 +1,952 @@
+/* =========================================
+   SIMBA TOUR & TRAVEL
+   Premium African Safari Website
+========================================= */
+
+/* GOOGLE FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #173D2B;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.homepage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    background: #173D2B;
+}
+
+
+/* =========================================
+   BACKGROUND SLIDESHOW
+========================================= */
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transform: scale(1.04);
+
+    transition:
+        opacity 1.5s ease-in-out,
+        transform 7s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 24, 16, 0.35) 0%,
+            rgba(8, 24, 16, 0.18) 48%,
+            rgba(8, 24, 16, 0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 24, 16, 0.25) 0%,
+            transparent 40%,
+            rgba(8, 24, 16, 0.12) 100%
+        );
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 105px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 10;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 68px;
+    height: 68px;
+
+    object-fit: contain;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-name span {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: #fff;
+    font-size: 27px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.brand-name small {
+    color: #D8B56B;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   HAMBURGER BUTTON
+========================================= */
+
+.menu-toggle {
+    width: 53px;
+    height: 53px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.08);
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: #C6A052;
+    border-color: #C6A052;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 21px;
+    height: 2px;
+
+    background: #fff;
+
+    transition: 0.3s ease;
+}
+
+
+/* =========================================
+   NAVIGATION MENU
+   RIGHT-SIDE SLIDING PANEL
+========================================= */
+
+.navigation-menu {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    left: auto;
+
+    width: 430px;
+    max-width: 100vw;
+    height: 100vh;
+
+    padding: 45px 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #173D2B;
+
+    z-index: 10002;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    transform: translateX(100%);
+
+    transition: transform 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+.navigation-menu.active {
+    right: 0;
+    left: auto;
+
+    transform: translateX(0);
+}
+
+
+/* =========================================
+   MENU HEADER
+========================================= */
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.menu-header span {
+    color: #D8B56B;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+.menu-close {
+    color: #fff;
+
+    font-size: 32px;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.menu-close:hover {
+    color: #D8B56B;
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   ORIGINAL MENU LINKS
+========================================= */
+
+.navigation-menu ul {
+    list-style: none;
+    margin-top: 40px;
+}
+
+.navigation-menu ul li {
+    margin-bottom: 23px;
+}
+
+.navigation-menu ul li a {
+    position: relative;
+
+    color: #F5F0E5;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    transition: 0.3s ease;
+}
+
+.navigation-menu ul li a:hover {
+    color: #D8B56B;
+    padding-left: 10px;
+}
+
+
+/* =========================================
+   DESTINATIONS MENU BRAND
+========================================= */
+
+.menu-brand {
+    text-align: center;
+    padding: 25px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.menu-brand img {
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.menu-brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 35px;
+    color: #F5F0E5;
+
+    letter-spacing: 4px;
+}
+
+.menu-brand span {
+    display: block;
+
+    color: #D8B56B;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   DESTINATIONS MENU LINKS
+========================================= */
+
+.menu-links {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.menu-links a {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    color: #F5F0E5;
+
+    transition: 0.3s ease;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    color: #D8B56B;
+    padding-left: 10px;
+}
+
+
+/* =========================================
+   MENU FOOTER
+========================================= */
+
+.menu-footer {
+    margin-top: auto;
+
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.menu-footer span {
+    color: #D8B56B;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 12%;
+}
+
+.hero-text {
+    max-width: 900px;
+
+    animation: fadeUp 1.5s ease forwards;
+}
+
+
+/* SUBTITLE */
+
+.hero-subtitle {
+    display: inline-block;
+
+    color: #D8B56B;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 25px;
+}
+
+
+/* MAIN HEADING */
+
+.hero-text h1 {
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    color: #fff;
+
+    font-size: clamp(65px, 9vw, 125px);
+
+    font-weight: 600;
+    line-height: 0.85;
+
+    letter-spacing: 5px;
+}
+
+.hero-text h1 span {
+    color: #E4C27E;
+
+    font-size: clamp(25px, 3.5vw, 47px);
+
+    letter-spacing: 8px;
+
+    margin-top: 25px;
+}
+
+
+/* DIVIDER */
+
+.hero-divider {
+    width: 95px;
+    height: 2px;
+
+    background: #C6A052;
+
+    margin: 35px 0 25px;
+}
+
+
+/* MOTTO */
+
+.hero-motto {
+    color: #F5F0E5;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 27px;
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   BOTTOM LABEL
+========================================= */
+
+.hero-bottom {
+    position: absolute;
+
+    left: 7%;
+    right: 7%;
+    bottom: 125px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 5;
+}
+
+.hero-bottom span {
+    color: rgba(255,255,255,0.9);
+
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+}
+
+.location-label {
+    color: #D8B56B !important;
+}
+
+
+/* =========================================
+   SLIDE INDICATORS
+========================================= */
+
+.slide-indicators {
+    position: absolute;
+
+    right: 7%;
+    bottom: 165px;
+
+    display: flex;
+    gap: 9px;
+
+    z-index: 5;
+}
+
+.slide-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    border: 1px solid #fff;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.slide-dot.active {
+    background: #D8B56B;
+    border-color: #D8B56B;
+
+    transform: scale(1.35);
+}
+
+
+/* =========================================
+   PREMIUM HOMEPAGE FOOTER
+========================================= */
+
+.site-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    min-height: 105px;
+
+    padding: 18px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 24, 16, 0.96),
+            rgba(23, 61, 43, 0.94),
+            rgba(8, 24, 16, 0.96)
+        );
+
+    border-top: 1px solid rgba(216, 181, 107, 0.45);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 6;
+}
+
+
+/* FOOTER BRAND */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    line-height: 1;
+}
+
+.footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: #E4C27E;
+
+    font-size: 29px;
+    font-weight: 700;
+
+    letter-spacing: 5px;
+}
+
+.footer-brand-subtitle {
+    color: #F5F0E5;
+
+    font-size: 8px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    margin-top: 7px;
+}
+
+
+/* FOOTER DECORATIVE DIVIDER */
+
+.footer-divider {
+    width: 45px;
+    height: 1px;
+
+    background: #C6A052;
+
+    position: relative;
+}
+
+.footer-divider::after {
+    content: "";
+
+    position: absolute;
+    width: 5px;
+    height: 5px;
+
+    background: #D8B56B;
+
+    border-radius: 50%;
+
+    top: -2px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+
+/* FOOTER MOTTO */
+
+.footer-motto {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: #F5F0E5;
+
+    font-size: 22px;
+    font-style: italic;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* FOOTER COPYRIGHT */
+
+.footer-copyright {
+    color: rgba(255,255,255,0.65);
+
+    font-size: 8px;
+    font-weight: 400;
+
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .homepage {
+        min-height: 600px;
+    }
+
+    .main-header {
+        height: 85px;
+        padding: 0 6%;
+    }
+
+    .brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-name span {
+        font-size: 21px;
+    }
+
+    .brand-name small {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .menu-toggle {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hero-content {
+        padding: 0 8%;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(55px, 12vw, 85px);
+    }
+
+    .hero-text h1 span {
+        font-size: clamp(21px, 5vw, 33px);
+        letter-spacing: 4px;
+    }
+
+    .hero-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .hero-motto {
+        font-size: 22px;
+    }
+
+    .hero-bottom {
+        left: 6%;
+        right: 6%;
+        bottom: 125px;
+    }
+
+    .hero-bottom span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .slide-indicators {
+        right: 8%;
+        bottom: 165px;
+        gap: 7px;
+    }
+
+    .slide-dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .navigation-menu {
+        width: 430px;
+        max-width: 90%;
+        padding: 35px 30px;
+    }
+
+    .navigation-menu ul {
+        margin-top: 35px;
+    }
+
+    .navigation-menu ul li {
+        margin-bottom: 20px;
+    }
+
+    .navigation-menu ul li a {
+        font-size: 23px;
+    }
+
+    .menu-links {
+        gap: 20px;
+    }
+
+    .menu-links a {
+        font-size: 23px;
+    }
+
+
+    /* MOBILE FOOTER */
+
+    .site-footer {
+        min-height: 115px;
+
+        padding: 15px 5%;
+
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 12px 20px;
+    }
+
+    .footer-brand {
+        align-items: center;
+    }
+
+    .footer-brand-name {
+        font-size: 23px;
+    }
+
+    .footer-brand-subtitle {
+        font-size: 7px;
+    }
+
+    .footer-divider {
+        width: 30px;
+    }
+
+    .footer-motto {
+        font-size: 18px;
+    }
+
+    .footer-copyright {
+        width: 100%;
+
+        text-align: center;
+
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-name span {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .hero-text h1 {
+        font-size: 53px;
+    }
+
+    .hero-text h1 span {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .hero-bottom span:first-child {
+        max-width: 190px;
+        line-height: 1.8;
+    }
+
+    .slide-indicators {
+        gap: 5px;
+    }
+
+    .slide-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .footer-brand-name {
+        font-size: 20px;
+    }
+
+    .footer-motto {
+        font-size: 16px;
+    }
+
+}
+/* GALLERY HEADER LOGO SIZE FIX */
+.gallery-page .main-header .brand img {
+    width: 55px !important;
+    height: 55px !important;
+    max-width: 55px;
+    object-fit: contain;
+}
+
+.gallery-page .main-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gallery-page .main-header {
+    height: 90px;
+    padding: 0 5%;
+}

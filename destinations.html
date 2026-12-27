@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wildlife Destinations | SIMBA TOUR & TRAVEL</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* =========================================
+           DESTINATIONS PAGE
+        ========================================= */
+
+        .destinations-page {
+            background: #102C20;
+            color: #F5F0E5;
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           DESTINATIONS HERO
+        ========================================= */
+
+        .destinations-hero {
+            min-height: 680px;
+            position: relative;
+
+            background:
+                linear-gradient(rgba(5, 20, 13, .48), rgba(5, 20, 13, .82)),
+                url("assets/images/savannah.jpg") center / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+
+            padding: 130px 10% 100px;
+        }
+
+        .destinations-hero-content {
+            max-width: 900px;
+        }
+
+        .destinations-eyebrow {
+            color: #D8B56B;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .destinations-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(60px, 8vw, 105px);
+            font-weight: 500;
+            line-height: .95;
+            margin-bottom: 30px;
+        }
+
+        .destinations-hero h1 span {
+            color: #D8B56B;
+            display: block;
+            font-style: italic;
+        }
+
+        .destinations-hero p {
+            max-width: 650px;
+            color: rgba(255,255,255,.85);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .hero-divider {
+            width: 70px;
+            height: 2px;
+            background: #D8B56B;
+            margin: 30px 0;
+        }
+
+
+        /* =========================================
+           INTRODUCTION
+        ========================================= */
+
+        .destinations-intro {
+            padding: 100px 9%;
+            text-align: center;
+            background: #102C20;
+        }
+
+        .section-label {
+            color: #D8B56B;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .destinations-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .destinations-intro h2 span {
+            color: #D8B56B;
+        }
+
+        .destinations-intro p {
+            max-width: 750px;
+            margin: auto;
+            color: rgba(245,240,229,.72);
+            font-size: 13px;
+            line-height: 2.1;
+        }
+
+
+        /* =========================================
+           DESTINATION GRID
+        ========================================= */
+
+        .destination-section {
+            padding: 30px 9% 110px;
+            background: #102C20;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 490px;
+            overflow: hidden;
+            background: #173D2B;
+            border: 1px solid rgba(216,181,107,.25);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .8s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.09);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                to top,
+                rgba(5,20,13,.97) 0%,
+                rgba(5,20,13,.55) 48%,
+                rgba(5,20,13,.03) 100%
+            );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            padding: 32px;
+            transition: .4s ease;
+        }
+
+        .destination-card:hover .destination-overlay {
+            background: linear-gradient(
+                to top,
+                rgba(5,20,13,.98) 0%,
+                rgba(5,20,13,.68) 58%,
+                rgba(5,20,13,.12) 100%
+            );
+        }
+
+        .destination-number {
+            position: absolute;
+            top: 25px;
+            left: 28px;
+
+            color: #D8B56B;
+
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+
+            border-bottom: 1px solid #D8B56B;
+            padding-bottom: 5px;
+        }
+
+        .destination-tag {
+            color: #D8B56B;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .destination-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #F5F0E5;
+        }
+
+        .destination-overlay p {
+            color: rgba(245,240,229,.82);
+            font-size: 11px;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .destination-location {
+            margin-top: 22px;
+            padding-top: 15px;
+
+            border-top: 1px solid rgba(216,181,107,.35);
+
+            color: #D8B56B;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================
+           WILDLIFE BANNER
+        ========================================= */
+
+        .wildlife-banner {
+            min-height: 480px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 90px 10%;
+
+            background:
+                linear-gradient(rgba(8,25,16,.55), rgba(8,25,16,.82)),
+                url("assets/images/elephant.jpg") center / cover no-repeat;
+        }
+
+        .wildlife-banner-content {
+            max-width: 850px;
+        }
+
+        .wildlife-banner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 6vw, 75px);
+            font-weight: 500;
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .wildlife-banner h2 span {
+            color: #D8B56B;
+            font-style: italic;
+        }
+
+        .wildlife-banner p {
+            color: rgba(255,255,255,.85);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+
+        /* =========================================
+           CLOSING SECTION
+        ========================================= */
+
+        .destination-closing {
+            padding: 100px 9%;
+            text-align: center;
+            background: #173D2B;
+        }
+
+        .destination-closing h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 65px);
+            font-weight: 500;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .destination-closing h2 span {
+            color: #D8B56B;
+        }
+
+        .destination-closing p {
+            max-width: 650px;
+            margin: 0 auto 35px;
+
+            color: rgba(245,240,229,.75);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .destination-button {
+            display: inline-block;
+            padding: 17px 38px;
+
+            border: 1px solid #D8B56B;
+
+            color: #D8B56B;
+            text-decoration: none;
+
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 10px;
+            font-weight: 600;
+
+            transition: .3s ease;
+        }
+
+        .destination-button:hover {
+            background: #D8B56B;
+            color: #102C20;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .destinations-footer {
+            padding: 35px 7%;
+            background: #081810;
+            border-top: 1px solid rgba(216,181,107,.35);
+            text-align: center;
+        }
+
+        .destinations-footer strong {
+            display: block;
+
+            color: #E4C27E;
+
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+        }
+
+        .destinations-footer span {
+            display: block;
+
+            color: rgba(255,255,255,.55);
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-top: 12px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media(max-width: 1000px) {
+
+            .destination-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 768px) {
+
+            .destinations-hero {
+                min-height: 580px;
+                padding: 120px 8% 80px;
+            }
+
+            .destinations-intro {
+                padding: 75px 7%;
+            }
+
+            .destination-section {
+                padding: 20px 6% 75px;
+            }
+
+            .destination-card {
+                height: 450px;
+            }
+
+            .destination-overlay {
+                padding: 25px;
+            }
+
+            .destination-overlay h3 {
+                font-size: 34px;
+            }
+
+            .wildlife-banner {
+                min-height: 400px;
+                padding: 75px 7%;
+            }
+
+            .destination-closing {
+                padding: 75px 7%;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .destination-card {
+                height: 450px;
+            }
+
+            .destinations-hero h1 {
+                font-size: 58px;
+            }
+
+            .destination-overlay h3 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="destinations-page">
+
+
+    <!-- =====================================
+         HEADER - SAME AS ABOUT US
+    ====================================== -->
+
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+
+            <img
+                src="assets/images/logo.png"
+                class="brand-logo"
+                alt="SIMBA Logo"
+            >
+
+            <div class="brand-name">
+                <span>SIMBA</span>
+                <small>TOUR & TRAVEL</small>
+            </div>
+
+        </a>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+
+
+    <!-- =====================================
+         NAVIGATION - SAME AS ABOUT US
+    ====================================== -->
+
+    <nav class="navigation-menu" id="navigationMenu">
+
+        <div class="menu-header">
+
+            <span>EXPLORE WITH SIMBA</span>
+
+            <button
+                class="menu-close"
+                id="menuClose"
+                aria-label="Close menu"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about.html">About Us</a>
+            </li>
+
+            <li>
+                <a href="destinations.html">Destinations</a>
+            </li>
+
+            <li>
+                <a href="packages.html">Tour Packages</a>
+            </li>
+
+            <li>
+                <a href="gallery.html">Gallery</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact Us</a>
+            </li>
+
+        </ul>
+
+
+        <div class="menu-footer">
+            <span>EXPLORE KENYA. DISCOVER AFRICA.</span>
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="destinations-hero">
+
+        <div class="destinations-hero-content">
+
+            <div class="destinations-eyebrow">
+                DISCOVER THE AFRICAN WILDERNESS
+            </div>
+
+            <h1>
+                The Wild
+                <span>Awaits You.</span>
+            </h1>
+
+            <div class="hero-divider"></div>
+
+            <p>
+                From the endless plains of the Maasai Mara to the
+                breathtaking landscapes of Amboseli, discover Kenya's
+                extraordinary wildlife destinations and experience
+                the beauty of Africa.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         INTRODUCTION
+    ====================================== -->
+
+    <section class="destinations-intro">
+
+        <div class="section-label">
+            EXPLORE KENYA
+        </div>
+
+        <h2>
+            Where Nature Tells
+            <span>Its Greatest Stories.</span>
+        </h2>
+
+        <p>
+            Kenya is home to some of Africa's most remarkable wildlife
+            landscapes. Each destination offers its own unique scenery,
+            wildlife encounters and unforgettable experiences.
+            Explore the places that make Kenya one of the world's
+            extraordinary safari destinations.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         DESTINATION CARDS
+    ====================================== -->
+
+    <section class="destination-section">
+
+        <div class="destination-grid">
+
+
+            <!-- MAASAI MARA -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/savannah.jpg"
+                    alt="African savannah landscape"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">01</div>
+
+                    <div class="destination-tag">
+                        THE GREAT WILDERNESS
+                    </div>
+
+                    <h3>Maasai Mara</h3>
+
+                    <p>
+                        Experience the breathtaking savannah landscapes,
+                        remarkable wildlife and iconic African safari
+                        scenery of the Maasai Mara.
+                    </p>
+
+                    <div class="destination-location">
+                        Narok County · Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- AMBOSELI -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/elephant.jpg"
+                    alt="African elephant in the wild"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">02</div>
+
+                    <div class="destination-tag">
+                        LAND OF GIANTS
+                    </div>
+
+                    <h3>Amboseli</h3>
+
+                    <p>
+                        Discover impressive elephant herds, open plains
+                        and spectacular views of Mount Kilimanjaro across
+                        the Amboseli landscape.
+                    </p>
+
+                    <div class="destination-location">
+                        Kajiado County · Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- TSAVO -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/zebra.jpg"
+                    alt="Zebras in an African wildlife reserve"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">03</div>
+
+                    <div class="destination-tag">
+                        THE UNTAMED WILDERNESS
+                    </div>
+
+                    <h3>Tsavo</h3>
+
+                    <p>
+                        Explore vast wilderness landscapes, diverse
+                        wildlife and the remarkable natural beauty of
+                        one of Kenya's largest protected areas.
+                    </p>
+
+                    <div class="destination-location">
+                        Eastern & Coastal Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- LAKE NAKURU -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/flamingos.jpg"
+                    alt="Flamingos gathered at an African lake"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">04</div>
+
+                    <div class="destination-tag">
+                        A BIRDLIFE PARADISE
+                    </div>
+
+                    <h3>Lake Nakuru</h3>
+
+                    <p>
+                        Experience beautiful lake scenery, remarkable
+                        birdlife and the diverse wildlife found within
+                        this celebrated national park.
+                    </p>
+
+                    <div class="destination-location">
+                        Nakuru County · Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SAMBURU -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/giraffe.jpg"
+                    alt="Giraffe in the African wilderness"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">05</div>
+
+                    <div class="destination-tag">
+                        NORTHERN KENYA
+                    </div>
+
+                    <h3>Samburu</h3>
+
+                    <p>
+                        Discover a distinctive northern landscape,
+                        fascinating wildlife and the natural beauty
+                        of Kenya's rugged wilderness.
+                    </p>
+
+                    <div class="destination-location">
+                        Samburu County · Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- NAIROBI NATIONAL PARK -->
+
+            <article class="destination-card">
+
+                <img
+                    src="assets/images/leopard.jpg"
+                    alt="Leopard in its natural habitat"
+                >
+
+                <div class="destination-overlay">
+
+                    <div class="destination-number">06</div>
+
+                    <div class="destination-tag">
+                        WILDLIFE BESIDE THE CITY
+                    </div>
+
+                    <h3>Nairobi National Park</h3>
+
+                    <p>
+                        Discover an extraordinary wildlife experience
+                        where natural wilderness meets the vibrant
+                        city of Nairobi.
+                    </p>
+
+                    <div class="destination-location">
+                        Nairobi · Kenya
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         WILDLIFE BANNER
+    ====================================== -->
+
+    <section class="wildlife-banner">
+
+        <div class="wildlife-banner-content">
+
+            <div class="section-label">
+                BEYOND THE ORDINARY
+            </div>
+
+            <h2>
+                Africa Is Not Just
+                A Destination.
+                <span>It Is an Experience.</span>
+            </h2>
+
+            <p>
+                Witness wildlife in its natural home, explore
+                extraordinary landscapes and create memories
+                that stay with you long after the journey ends.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         CLOSING SECTION
+    ====================================== -->
+
+    <section class="destination-closing">
+
+        <div class="section-label">
+            YOUR AFRICAN ADVENTURE BEGINS HERE
+        </div>
+
+        <h2>
+            Ready to Explore
+            <span>the Wild?</span>
+        </h2>
+
+        <p>
+            Let us help you discover the beauty of Kenya.
+            Explore our safari experiences and start planning
+            your next wildlife adventure.
+        </p>
+
+        <a href="packages.html" class="destination-button">
+            Explore Safari Packages
+        </a>
+
+    </section>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="destinations-footer">
+
+        <strong>SIMBA</strong>
+
+        <span>TOUR & TRAVEL</span>
+
+        <span>
+            © 2026 SIMBA TOUR & TRAVEL. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            EXPLORE KENYA. DISCOVER AFRICA.
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>
